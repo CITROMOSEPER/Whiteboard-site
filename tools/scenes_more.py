@@ -173,6 +173,54 @@ def scenes(SKETCH):
   const r = H.rect('#sel-sticker');
   H.arrow([r.x + r.w + 140, r.y + 150], '#sel-sticker', 0.25);
 ''',
+        # ---- Shapes: vector lines
+        'shapes-vector': r'''
+  H.circle(470, 250, 105, { color: '#007aff', width: 7 });
+  const s = H.A().doc.strokes[H.A().doc.strokes.length - 1], v = WB.vec.fromStroke(s);
+  // Pull the right-hand point out into a corner, so the circle becomes a drop.
+  const b = v.bez, z = H.A().view.zoom, w = (x, y) => [(x - H.A().view.x) / z, (y - H.A().view.y) / z];
+  [b[0], b[1]] = w(630, 250); [b[2], b[3]] = w(585, 165); [b[4], b[5]] = w(585, 335); v.brk[0] = 1;
+  WB.vec.set(s, b, v.brk);
+  H.redraw(); await H.sleep(150);
+  H.$('.tool[data-tool="select"]').click(); await H.sleep(100);
+  await H.tap(365, 250); await H.sleep(500);
+  await H.tap(630, 250); await H.sleep(500);
+  H.ring([616, 236, 28, 28], 8, 41);
+  H.ring([571, 151, 28, 28], 8, 42);
+  H.arrow([820, 120], [646, 228], 0.2);
+''',
+        'shapes-vectorize': r'''
+  const pts = [], C = [[330, 200], [610, 212], [600, 400], [338, 392], [334, 208]];
+  for (let k = 0; k < 4; k++) for (let j = 0; j < 14; j++) { const t = j / 14; pts.push([C[k][0] + (C[k + 1][0] - C[k][0]) * t + Math.sin(j * 1.3 + k) * 4, C[k][1] + (C[k + 1][1] - C[k][1]) * t + Math.cos(j * 1.7 + k) * 4]); }
+  pts.push(C[4]);
+  H.stroke(pts, { color: '#ff9500', width: 6 });
+  H.redraw(); await H.sleep(150);
+  H.$('.tool[data-tool="select"]').click(); await H.sleep(100);
+  await H.tap(330 + 140 * 0, 300); await H.sleep(500);
+  H.ring('#ss-vector', 8, 43);
+  const r = H.rect('#ss-vector');
+  H.arrow([r.x + r.w + 230, r.y - 40], '#ss-vector', -0.2);
+''',
+        'sticker-charts': r'''
+  const ink = H.ink(), items = WB.builtins.tree(ink).flatMap((c) => c.items);
+  const put = (key, x, y) => {
+    const d = WB.parse(items.find((it) => it.key === key).make()), bb = WB.contentBounds(d.strokes), v = H.A().view, z = v.zoom;
+    const dx = (x - v.x) / z - bb.x, dy = (y - v.y) / z - bb.y;   // (x, y): where its top left goes on the screen
+    for (const o of d.strokes) {
+      if (o.tool === 'text') { o.x += dx; o.y += dy; }
+      else for (let i = 0; i < o.points.length; i += 2) { o.points[i] += dx; o.points[i + 1] += dy; }
+      delete o._b; delete o._fb; delete o._path;   // (measured where it was made)
+      H.A().doc.strokes.push(o);
+    }
+  };
+  put('bode-p-gain', 130, 100);
+  put('bode-p-phase', 130, 345);
+  put('smith-z', 560, 95);
+  H.redraw(); await H.sleep(300);
+  H.ring('#btn-sticker', 8, 44);
+  const p = H.centre('#btn-sticker');
+  H.arrow([p[0] + 150, p[1] - 110], '#btn-sticker', 0.25);
+''',
         # ---- PDFs and sheets: pages
         'pdf-pages': r'''
   const A = H.A();

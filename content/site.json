@@ -131,6 +131,14 @@
      "shapes-snap"
     ],
     [
+     "v1",
+     "shapes-vector"
+    ],
+    [
+     "v2",
+     "shapes-vectorize"
+    ],
+    [
      "s22",
      "shapes-fill"
     ],
@@ -222,6 +230,10 @@
     [
      "i3",
      "sticker"
+    ],
+    [
+     "i4",
+     "sticker-charts"
     ]
    ]
   },
