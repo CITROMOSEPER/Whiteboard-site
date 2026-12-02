@@ -24,7 +24,7 @@ python tools/shots.py                      # uses the published app
 python tools/shots.py http://localhost:5173/ start-tools pdf-menu   # a local copy, only some scenes
 ```
 
-The scenes are defined in `tools/shots.py`; the drawing helpers are in `tools/shots.js`.
+The scenes are defined in `tools/shots.py`; the drawing helpers are in `tools/shots.js`. The study buddy scenes give Nova its answers themselves, so no AI key is needed and nothing is sent anywhere. Until a change is published, take the new scenes from a local copy of the app (the second example).
 
 ## Trying it locally
 

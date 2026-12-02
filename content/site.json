@@ -86,6 +86,10 @@
     [
      "s13",
      "start-move"
+    ],
+    [
+     "s14",
+     "start-layout"
     ]
    ]
   },
@@ -213,6 +217,27 @@
     [
      "a4",
      "ai-plot"
+    ]
+   ]
+  },
+  {
+   "key": "tutBuddy",
+   "steps": [
+    [
+     "b1",
+     "buddy-open"
+    ],
+    [
+     "b2",
+     "buddy-answer"
+    ],
+    [
+     "b3",
+     "buddy-drop"
+    ],
+    [
+     "b4",
+     "buddy-park"
     ]
    ]
   },

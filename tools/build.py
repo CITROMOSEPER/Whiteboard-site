@@ -161,12 +161,16 @@ CARD_ICONS = [
     '<rect x="9" y="21" width="30" height="21" rx="5" fill="#34c759" fill-opacity="0.18" stroke="#34c759" stroke-width="3.5"/><path class="ink" d="M16 21v-6a8 8 0 0 1 16 0v6" stroke-width="3.5"/><circle class="ink" cx="24" cy="30" r="3" stroke-width="3"/><path class="ink" d="M24 33v4" stroke-width="3"/>',
     # Drawing together, live: two people's lines and their laser pointers (red and green)
     '<path class="ink" d="M5 40c5-7 9-7 13-2s8 4 11-3" stroke-width="3.5"/><path d="M20 22c4-6 8-6 11-1s6 3 9-4" stroke="#34c759" stroke-width="3.5"/><circle cx="31" cy="35" r="8" fill="#ff3b30" fill-opacity="0.2"/><circle cx="31" cy="35" r="3.5" fill="#ff3b30"/><circle cx="40" cy="17" r="8" fill="#34c759" fill-opacity="0.2"/><circle cx="40" cy="17" r="3.5" fill="#34c759"/>',
+    # The study buddy: Nova, a round-tipped spark in glasses
+    '<path d="M24 4Q28 19 44 24Q28 29 24 44Q20 29 4 24Q20 19 24 4Z" fill="#ff7f7f" fill-opacity="0.35" stroke="#ff7f7f" stroke-width="3.5"/><circle class="ink" cx="19.5" cy="23.5" r="4" stroke-width="2.5"/><circle class="ink" cx="28.5" cy="23.5" r="4" stroke-width="2.5"/><path class="ink" d="M21 31q3 3 6 0" stroke-width="2.5"/>',
+    # Tools where you want them: the screen's frame, the dock moving to an edge
+    '<rect class="ink" x="5" y="7" width="38" height="34" rx="6" stroke-width="3.5"/><rect x="10" y="12" width="6" height="24" rx="3" fill="#1a6bff" fill-opacity="0.25" stroke="#1a6bff" stroke-width="3"/><path d="M36 30h-12M28 26l-4 4 4 4" stroke="#ff9500" stroke-width="3"/>',
 ]
 
 
 def cards(T, level='h3'):
     return '<div class="cards">' + ''.join(
-        f'<article class="card{" wide" if i == 9 else ""}"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{icon}</svg>'
+        f'<article class="card{" wide" if i == len(CARD_ICONS) else ""}"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{icon}</svg>'
         f'<{level} class="display">{T(f"f{i}t")}</{level}><p>{T(f"f{i}p")}</p></article>'
         for i, icon in enumerate(CARD_ICONS, 1)) + '</div>'
 

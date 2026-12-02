@@ -387,7 +387,75 @@ def scenes(SKETCH):
   const r = H.rect(H.$('#turn-url').closest('.row'));
   H.arrow([r.x - 150, r.y + r.h + 90], [r.x - 8, r.y + r.h / 2], -0.25);
 ''',
+        # ---- Getting started: the dock and the sliders moved to other edges
+        'start-layout': SKETCH + r'''
+  H.A().settings.dockEdge = 'left'; H.A().settings.sideEdge = 'bottom';
+  dispatchEvent(new Event('resize')); await H.sleep(500);
+  H.ring('#dock', 8, 90);
+  H.ring('#side', 8, 91);
+  const d = H.rect('#dock'), s = H.rect('#side');
+  H.arrow([d.x + d.w + 200, d.y + d.h - 90], '#dock', 0.2);
+  H.arrow([s.x + s.w + 170, s.y - 110], '#side', -0.25);
+''',
+        # ---- Study buddy
+        'buddy-open': SKETCH + BUDDY + r'''
+  H.ring('#buddy', 6, 92);
+  const r = H.rect('#buddy');
+  H.arrow([r.x - 60, r.y + r.h + 40 > innerHeight - 10 ? r.y - 150 : r.y + r.h + 40], '#buddy', 0.25);
+''',
+        'buddy-answer': BUDDY + r'''
+  H.text(110, 120, '3x − 4 = 11', { size: 54 });
+  H.redraw(); await H.sleep(200);
+  WB.ai.chat = async () => JSON.stringify({ work: '', board: false,
+    reply: 'Get the [3x](#t1) on its own first: add 4 to both sides. What does the right side become?',
+    actions: [{ do: 'point', at: 't1' }, { do: 'write', id: 'n1', text: '$3x - 4 + 4 = 11 + 4$', at: 't1', side: 'below' }] });
+  const inp = H.$('#bp-input'); inp.value = 'How do I start?'; inp.dispatchEvent(new Event('input'));
+  H.$('#bp-form').requestSubmit(); await H.sleep(5200);
+  const msg = [...document.querySelectorAll('#bp-log .bp-msg.pip')].pop();
+  H.ring(msg, 6, 93);
+  const r = H.rect(msg);
+  H.arrow([r.x - 170, r.y + r.h + 70], msg, -0.25);
+''',
+        'buddy-drop': BUDDY + r'''
+  H.text(100, 130, 'Find the area:', { size: 38 });
+  H.circle(250, 300, 80, { color: '#007aff', width: 6 });
+  H.stroke([[250, 300], [330, 300]], { width: 4, smooth: false });
+  H.text(266, 250, '3 cm', { size: 24 });
+  H.redraw(); await H.sleep(200);
+  H.$('#buddy').click(); await H.sleep(500);                    // (its chat closed first)
+  await dragNova(250, 310);
+  await H.sleep(1600);
+  H.ring('.bp-focus', 6, 94);
+  const r = H.rect('.bp-focus');
+  H.arrow([r.x - 150, r.y - 60], '.bp-focus', 0.25);
+''',
+        'buddy-park': SKETCH + BUDDY + r'''
+  H.$('#buddy').click(); await H.sleep(500);
+  await dragNova(-40, 560);
+  await H.sleep(900);
+  H.ring('#buddy', 6, 95);
+  const r = H.rect('#buddy');
+  H.arrow([r.x + r.w + 180, r.y - 90], '#buddy', -0.25);
+''',
     }
+
+
+# The study buddy in the screenshots: an AI key is taken as set (no request goes anywhere: each scene
+# gives Nova its answer itself), Nova comes out with its chat, and dragNova(x, y) drags it there by hand.
+BUDDY = r'''
+  WB.ai.ready = () => true;
+  WB.ai.chat = async () => JSON.stringify({ reply: 'Hi!', actions: [] });
+  await H.menu('buddy'); await H.sleep(900);
+  const dragNova = async (x, y) => {
+    const m = H.$('#buddy'), r = m.getBoundingClientRect(), x0 = r.left + r.width / 2, y0 = r.top + r.height / 2;
+    const ev = (type, px, py) => m.dispatchEvent(new PointerEvent(type, { bubbles: true, cancelable: true, clientX: px, clientY: py, pointerId: 9, pointerType: 'mouse', button: type === 'pointermove' ? -1 : 0, buttons: type === 'pointerup' ? 0 : 1, isPrimary: true }));
+    ev('pointerdown', x0, y0);
+    const n = 40;
+    for (let i = 1; i <= n; i++) { await H.sleep(16); ev('pointermove', x0 + (x - x0) * i / n, y0 + (y - y0) * i / n); }
+    await H.sleep(200);
+    ev('pointerup', x, y);
+  };
+'''
 
 
 # Live boards in the screenshots: no meeting points are reached, and live(n) shows n others as here.
