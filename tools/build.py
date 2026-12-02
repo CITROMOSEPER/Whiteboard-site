@@ -203,7 +203,6 @@ def home_body(lang, T, here):
     return f'''<section class="hero" id="top">
     <div class="wrap">
       <div class="hero-text">
-        <p class="hand">{T('heroHand')}</p>
         <h1 class="display"><span>{T('heroTitleA')}</span> <mark>{T('heroTitleB')}</mark></h1>
         <p class="lead">{T('heroLead')}</p>
         <div class="ctas">
@@ -231,7 +230,6 @@ def home_body(lang, T, here):
             <i style="background: conic-gradient(#ff3b30, #ff9500, #ffe14d, #34c759, #1a6bff, #af52de, #ff3b30)"></i>
           </div>
         </div>
-        <p class="note hand">{T('heroNote')}</p>
       </div>
     </div>
   </section>

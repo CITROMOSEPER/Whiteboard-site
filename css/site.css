@@ -143,8 +143,6 @@ header.top nav { display: flex; flex-wrap: wrap; align-items: center; justify-co
 .hero { background-color: var(--bg); background-image: radial-gradient(var(--dot) 1.4px, transparent 1.6px); background-size: 28px 28px; border-bottom: 1px solid var(--line); }
 .hero .wrap { padding-top: 88px; padding-bottom: 96px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px; }
 .hero-text { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
-.hero-text .hand { margin: 0; font-size: 28px; color: var(--hand-1); transform: rotate(-2deg); transform-origin: left; }
-[dir="rtl"] .hero-text .hand { transform-origin: right; }
 .hero h1 { margin: 0; font-weight: 800; font-size: clamp(42px, 6vw, 76px); line-height: 1.02; letter-spacing: -0.03em; }
 .hero h1 mark { color: inherit; background: linear-gradient(transparent 58%, var(--yellow) 58%, var(--yellow) 92%, transparent 92%); }
 :root[data-theme="dark"] .hero h1 mark { background: linear-gradient(transparent 58%, rgba(255, 225, 77, 0.45) 58%, rgba(255, 225, 77, 0.45) 92%, transparent 92%); }
@@ -178,8 +176,6 @@ header.top nav { display: flex; flex-wrap: wrap; align-items: center; justify-co
 .dock i { width: 22px; height: 22px; border-radius: 50%; display: block; }
 .dock i.on { box-shadow: 0 0 0 2px var(--card), 0 0 0 4px #1a6bff; }
 .dock .sep { width: 1px; height: 22px; background: var(--line-2); border-radius: 0; }
-.hero-art .note { position: absolute; right: -6px; top: -36px; margin: 0; font-size: 24px; color: var(--hand-2); transform: rotate(4deg); }
-[dir="rtl"] .hero-art .note { right: auto; left: -6px; transform: rotate(-4deg); }
 
 /* ---------- Facts strip ---------- */
 .strip { background: var(--strip); border-bottom: 1px solid var(--line); }
@@ -289,7 +285,6 @@ footer.bottom .links a:hover { color: var(--accent); }
 @media (max-width: 720px) {
   .nav-links > a.opt { display: none; }
   .hero .wrap { padding-top: 56px; padding-bottom: 64px; gap: 64px; }
-  .hero-art .note { top: -40px; right: 4px; font-size: 21px; }
   .dock { gap: 7px; padding: 7px 10px; }
   .dock i { width: 18px; height: 18px; }
   #features .wrap { padding-top: 72px; }
