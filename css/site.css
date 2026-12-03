@@ -260,13 +260,13 @@ header.top nav { display: flex; flex-wrap: wrap; align-items: center; justify-co
 .support h2 { margin: 0; font-weight: 800; font-size: clamp(30px, 4vw, 44px); line-height: 1.06; }
 .support p.lead { margin: 0; font-size: 18px; line-height: 1.55; color: var(--support-ink-2); max-width: 520px; }
 .support .actions { flex: 0 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
-.support .actions a, .support .actions .soon {
+.support .actions a {
   display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; border-radius: 999px;
   text-decoration: none; font-weight: 600; font-size: 17px;
 }
 .support .actions svg { width: 21px; height: 21px; flex: none; }
-.support .soon { background: rgba(255, 149, 0, 0.18); color: #ffb54d; border: 1px dashed rgba(255, 149, 0, 0.55); cursor: default; }
-.support .soon small { font-weight: 500; font-size: 13px; opacity: 0.9; }
+.support .coffee { background: #ff5e5b; color: #ffffff; }
+.support .coffee:hover { background: #ff7472; color: #ffffff; }
 .support .sponsor { color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.28); }
 .support .sponsor:hover { color: #ffffff; border-color: rgba(255, 255, 255, 0.6); }
 .support .star { color: var(--support-ink-2); font-size: 15px; font-weight: 500; min-height: 44px; }

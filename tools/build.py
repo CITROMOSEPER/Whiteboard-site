@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = 'https://citromoseper.github.io/Whiteboard-site/'
 APP = 'https://citromoseper.github.io/Whiteboard/'
 REPO = 'https://github.com/CITROMOSEPER/Whiteboard'
+KOFI = 'https://ko-fi.com/citromoseper'
 
 TEXT = json.loads((ROOT / 'content' / 'strings.json').read_text(encoding='utf-8'))
 for lang, extra in json.loads((ROOT / 'content' / 'strings-pages.json').read_text(encoding='utf-8')).items():
@@ -132,6 +133,7 @@ def page_html(lang, page, body, title, desc, jsonld):
       <a href="{here}features/">{T('navFeatures')}</a>
       <a href="{here}tutorials/">{T('navTutorials')}</a>
       <a href="{here}support/">{T('navSupport')}</a>
+      <a href="{KOFI}">Ko-fi</a>
       <a href="{REPO}">{T('footSource')}</a>
       <a href="{REPO}/blob/main/LICENSE">{T('footLicense')}</a>
       <a href="{REPO}/blob/main/THIRD-PARTY-NOTICES.md">{T('footNotices')}</a>
@@ -183,10 +185,10 @@ def support_box(T, heading='h2'):
           <p class="lead">{T('supLead')}</p>
         </div>
         <div class="actions">
-          <span class="soon" aria-disabled="true">
+          <a class="coffee" href="{KOFI}">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2"/></svg>
-            <span>{T('supCoffee')}</span> <small>{T('supSoon')}</small>
-          </span>
+            <span>{T('supCoffee')}</span>
+          </a>
           <a class="sponsor" href="https://github.com/sponsors/CITROMOSEPER">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
             <span>{T('supSponsor')}</span>
