@@ -5,7 +5,8 @@ The landing page for [Whiteboard](https://github.com/CITROMOSEPER/Whiteboard), t
 A plain static site: no trackers, nothing loaded from other servers. Every page exists in each of the app's 14 languages as real HTML, so search engines can read all of them.
 
 - `content/`: the text, in 14 languages (`strings.json`, `strings-pages.json`) and the list of tutorials (`site.json`). Menu names in the tutorials match the app's own wording.
-- `tools/build.py`: writes the pages from `content/`. Home, Features, Tutorials and Support, English at the top level and the other languages under `hu/`, `de/`, and so on, plus `sitemap.xml`. Run `python tools/build.py` after changing any text, and commit the result.
+- `tools/build.py`: writes the pages from `content/`. Home, Features, Tutorials, Support and Privacy, English at the top level and the other languages under `hu/`, `de/`, and so on, plus `sitemap.xml`. Run `python tools/build.py` after changing any text, and commit the result.
+- The privacy policy (`privacy/`) is written in English, which is the version that applies, and translated. Keep it true to what the app does: change it in `content/strings-pages.json` (`privT`, `pv1t`…) whenever the app starts sending data anywhere new.
 - `css/site.css`: styles, with a light and a dark colour set.
 - `js/site.js`:
   - Language: a language picked in the header is remembered; on a first visit, the English page goes to the browser's language.

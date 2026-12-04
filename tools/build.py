@@ -28,7 +28,9 @@ for lang, extra in json.loads((ROOT / 'content' / 'strings-pages.json').read_tex
     TEXT[lang].update(extra)
 SITE = json.loads((ROOT / 'content' / 'site.json').read_text(encoding='utf-8'))
 LANGS = SITE['langs']                       # [code, own name, English name]
-PAGES = ['', 'features/', 'tutorials/', 'support/']
+PAGES = ['', 'features/', 'tutorials/', 'support/', 'privacy/']
+PRIVACY_SECTIONS = 8                        # pv1t/pv1p … in strings-pages.json
+PARA = '\n\n'                               # between paragraphs in a text
 
 e = lambda s: html.escape(s, quote=True)
 
@@ -137,6 +139,7 @@ def page_html(lang, page, body, title, desc, jsonld):
       <a href="{REPO}">{T('footSource')}</a>
       <a href="{REPO}/blob/main/LICENSE">{T('footLicense')}</a>
       <a href="{REPO}/blob/main/THIRD-PARTY-NOTICES.md">{T('footNotices')}</a>
+      <a href="{here}privacy/"{cur('privacy/')}>{T('navPrivacy')}</a>
     </nav>
   </div>
 </footer>
@@ -342,8 +345,33 @@ def support_body(lang, T, here):
   </section>'''
 
 
-BODIES = {'': home_body, 'features/': features_body, 'tutorials/': tutorials_body, 'support/': support_body}
-NAV_KEY = {'features/': 'navFeatures', 'tutorials/': 'navTutorials', 'support/': 'navSupport'}
+def privacy_body(lang, T, here):
+    # Paragraphs are separated by blank lines in the text.
+    paras = lambda k: ''.join(f'<p>{p}</p>' for p in T(k).split(PARA))
+    sections = ''.join(f'<section><h2 class="display">{T(f"pv{i}t")}</h2>{paras(f"pv{i}p")}</section>'
+                       for i in range(1, PRIVACY_SECTIONS + 1))
+    note = '' if lang == 'en' else f'<p class="policy-note">{T("privEn")} <a href="{here.rsplit(lang + "/", 1)[0]}privacy/" hreflang="en" lang="en">English</a></p>'
+    return f'''<section class="block first">
+    <div class="wrap">
+      <article class="policy">
+        <div class="section-head">
+          <h1 class="display">{T('privT')}</h1>
+          <p>{T('privLead')}</p>
+          <p class="policy-date">{T('privDate')}</p>
+        </div>
+        {note}
+        {sections}
+        <a class="btn btn-ghost" href="{REPO}/issues/new">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>
+          <span>{T('privAsk')}</span>
+        </a>
+      </article>
+    </div>
+  </section>'''
+
+
+BODIES = {'': home_body, 'features/': features_body, 'tutorials/': tutorials_body, 'support/': support_body, 'privacy/': privacy_body}
+NAV_KEY = {'features/': 'navFeatures', 'tutorials/': 'navTutorials', 'support/': 'navSupport', 'privacy/': 'navPrivacy'}
 
 
 def main():
@@ -371,8 +399,9 @@ def main():
             else:
                 name = raw(NAV_KEY[page])
                 title = f'{name} – Whiteboard'
-                desc = {'features/': raw('allLead'), 'tutorials/': raw('tutLead'), 'support/': raw('supLead')}[page]
-                desc = raw('heroLead') + ' ' + desc if page != 'support/' else desc
+                desc = {'features/': raw('allLead'), 'tutorials/': raw('tutLead'), 'support/': raw('supLead'), 'privacy/': raw('privLead')}[page]
+                desc = raw('heroLead') + ' ' + desc if page not in ('support/', 'privacy/') else desc
+                if page == 'privacy/': title = f"{raw('privT')} – Whiteboard"
                 jsonld = {'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [
                     {'@type': 'ListItem', 'position': 1, 'name': raw('home'), 'item': url(lang, '')},
                     {'@type': 'ListItem', 'position': 2, 'name': name, 'item': url(lang, page)}]}

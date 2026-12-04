@@ -331,3 +331,12 @@ a.more svg { width: 18px; height: 18px; }
 .issues p { margin: 0; font-size: 17px; color: var(--ink-2); max-width: 620px; }
 .support h1 { margin: 0; font-weight: 800; font-size: clamp(30px, 4vw, 44px); line-height: 1.06; }
 @media (max-width: 420px) { .topics { grid-template-columns: 1fr; } }
+
+/* Privacy policy: a readable column of text. */
+.policy { max-width: 760px; display: flex; flex-direction: column; gap: 32px; }
+.policy .section-head p.policy-date { font-size: 14px; color: var(--ink-3); }
+.policy-note { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-3); }
+.policy section h2 { margin: 0 0 12px; font-weight: 800; font-size: clamp(22px, 2.6vw, 28px); line-height: 1.15; }
+.policy section p { margin: 0 0 12px; font-size: 17px; line-height: 1.6; color: var(--ink-2); }
+.policy section p:last-child { margin-bottom: 0; }
+.policy > .btn { align-self: flex-start; }
