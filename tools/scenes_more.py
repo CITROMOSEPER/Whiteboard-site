@@ -429,6 +429,87 @@ def scenes(SKETCH):
   const r = H.rect('.bp-focus');
   H.arrow([r.x - 150, r.y - 60], '.bp-focus', 0.25);
 ''',
+        # ---- Boards inside boards
+        'hier-make': HIER + r'''
+  H.text(110, 80, 'Physics course', { size: 48 });
+  H.text(120, 150, 'one board per topic', { size: 28 });
+  H.stroke(roundRect(380, 250, 300, 180, 22), { color: '#007aff', width: 5, smooth: false, closed: true });
+  H.redraw(); await H.sleep(150);
+  H.$('.tool[data-tool="select"]').click(); await H.sleep(80);
+  await H.tap(530, 250); await H.sleep(500);
+  H.ring('#ss-mkhier', 8, 101);
+  const r = H.rect('#ss-mkhier');
+  H.arrow([r.x + r.w + 170, r.y - 80], '#ss-mkhier', -0.25);
+''',
+        'hier-dialog': HIER + r'''
+  H.text(110, 80, 'Physics course', { size: 48 });
+  H.stroke(roundRect(380, 250, 300, 180, 22), { color: '#007aff', width: 5, smooth: false, closed: true });
+  H.redraw(); await H.sleep(150);
+  H.$('.tool[data-tool="select"]').click(); await H.sleep(80);
+  await H.tap(530, 250); await H.sleep(400);
+  H.$('#ss-mkhier').click(); await H.sleep(600);
+  H.ring('#sheet-board-block .group', 6, 102);
+  const r = H.rect('#sheet-board-block .group');
+  H.arrow([r.x + r.w + 120, r.y + r.h + 110], [r.x + r.w - 40, r.y + r.h + 4], 0.3);
+''',
+        'hier-note': HIER + r'''
+  H.text(90, 70, 'Physics course', { size: 44 });
+  const a = await makeItem(110, 180, 300, 210, { name: 'Waves', color: '#ff9500' });
+  const b = await makeItem(560, 180, 300, 210, { name: 'Optics', color: '#007aff', fill: '#d4e8ff' });
+  const wave = []; for (let i = 0; i <= 48; i++) wave.push([140 + i * 5, 290 + Math.sin(i / 4) * 26]);
+  H.stroke(wave, { color: '#ff3b30', width: 4 }); onIt(a);
+  H.text(150, 330, 'v = f · λ', { size: 30, color: '#111111' }); onIt(a);
+  H.circle(710, 300, 46, { color: '#007aff', width: 4, ry: 0.35 }); onIt(b);
+  H.stroke([[600, 270], [710, 300], [820, 330]], { color: '#111111', width: 3, smooth: false }); onIt(b);
+  H.stroke([[600, 330], [710, 300], [820, 270]], { color: '#111111', width: 3, smooth: false }); onIt(b);
+  turn(a, -0.09);
+  H.redraw(); await H.sleep(200);
+  const q = WB.boundsOf(a), v = H.A().view, z = v.zoom;
+  H.ring([q.x0 * z + v.x, q.y0 * z + v.y, (q.x1 - q.x0) * z, (q.y1 - q.y0) * z], 10, 103);
+  H.arrow([300, 560], [q.x0 * z + v.x + 160, q.y1 * z + v.y + 14], -0.3);
+''',
+        'hier-enter': HIER + r'''
+  H.text(90, 70, 'Physics course', { size: 44 });
+  const a = await makeItem(330, 150, 330, 220, { name: 'Waves', color: '#ff9500' });
+  const wave = []; for (let i = 0; i <= 52; i++) wave.push([360 + i * 5, 270 + Math.sin(i / 4) * 26]);
+  H.stroke(wave, { color: '#ff3b30', width: 4 }); onIt(a);
+  H.redraw(); await H.sleep(150);
+  H.$('.tool[data-tool="select"]').click(); await H.sleep(80);
+  await H.tap(620, 340); await H.sleep(500);
+  H.ring('#ss-enter', 8, 104);
+  const r = H.rect('#ss-enter');
+  H.arrow([r.x + r.w + 160, r.y + 100], '#ss-enter', 0.25);
+''',
+        'hier-nav': HIER + r'''
+  const a = await makeItem(330, 150, 330, 220, { name: 'Waves', color: '#ff9500' });
+  H.A().enterHier(a); await H.sleep(300);
+  H.text(110, 90, 'Waves', { size: 46 });
+  const wave = []; for (let i = 0; i <= 60; i++) wave.push([110 + i * 5, 210 + Math.sin(i / 4) * 30]);
+  H.stroke(wave, { color: '#ff3b30', width: 4 });
+  await makeItem(520, 170, 200, 150, { name: 'Exercise 1', color: '#34c759', fill: '#d9f7df', sheet: true });
+  await makeItem(520, 360, 200, 150, { name: 'Lab notes', color: '#af52de', fill: '#f0e0fb' });
+  H.redraw(); await H.sleep(200);
+  H.$('#nav-path').click(); await H.sleep(500);
+  H.ring('#nav-menu', 8, 105);
+  H.ring('#nav-up', 6, 106);
+  const r = H.rect('#nav-menu');
+  H.arrow([r.x + 30, r.y + r.h + 170], [r.x + r.w * 0.35, r.y + r.h + 14], 0.2);
+''',
+        'hier-export': HIER + r'''
+  H.text(90, 70, 'Physics course', { size: 44 });
+  const a = await makeItem(110, 180, 300, 210, { name: 'Waves', color: '#ff9500' });
+  const b = await makeItem(560, 180, 300, 210, { name: 'Optics', color: '#007aff', fill: '#d4e8ff', sheet: true });
+  const pen = (pts) => ({ tool: 'pen', color: '#ff3b30', width: 4, opacity: 1, smooth: true, closed: false, points: pts.flat() });
+  a.hier.doc.strokes.push(pen([[0, 0], [80, 40], [160, 0], [240, 40]]));
+  b.hier.doc.strokes.push(pen([[60, 60], [300, 120]]));
+  H.redraw();
+  await H.menu('export'); await H.sleep(300);
+  H.$('[data-seg="format"] [data-value="pdf"]').click(); await H.sleep(300);
+  H.$('#exp-hier-block').scrollIntoView({ block: 'center' }); await H.sleep(300);
+  H.ring('#exp-hier-block .group', 6, 107);
+  const r = H.rect('#exp-hier-block .group');
+  H.arrow([r.x - 170, r.y + r.h + 60], [r.x - 10, r.y + r.h * 0.7], -0.25);
+''',
         'buddy-park': SKETCH + BUDDY + r'''
   H.$('#buddy').click(); await H.sleep(500);
   await dragNova(-40, 560);
@@ -439,6 +520,45 @@ def scenes(SKETCH):
 ''',
     }
 
+
+# Boards inside boards: makeItem(x, y, w, h, { name, color, fill, sheet }) draws a rounded box on the
+# screen and makes it a hierarchical item with the app's own buttons; onIt(item) puts the object
+# drawn last on it; turn(item, angle) turns it with what lies on it.
+HIER = r'''
+  H.A().doc.title = 'Physics course'; H.$('#doc-title').value = 'Physics course';
+  const roundRect = (x, y, w, h, r) => {
+    const p = [], c = [[x + w - r, y + r, -Math.PI / 2], [x + w - r, y + h - r, 0], [x + r, y + h - r, Math.PI / 2], [x + r, y + r, Math.PI]];
+    for (const [cx, cy, a0] of c) for (let i = 0; i <= 8; i++) { const a = a0 + (i / 8) * Math.PI / 2; p.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); }
+    return p;
+  };
+  const makeItem = async (x, y, w, h, o = {}) => {
+    const before = new Set(H.A().doc.strokes.filter((q) => q.hier));
+    H.stroke(roundRect(x, y, w, h, 20), { color: o.color || '#007aff', width: 4, smooth: false, closed: true });
+    H.redraw(); await H.sleep(120);
+    H.$('.tool[data-tool="select"]').click(); await H.sleep(80);
+    await H.tap(x + w / 2, y); await H.sleep(300);
+    H.$('#ss-mkhier').click(); await H.sleep(400);
+    if (o.sheet) [...document.querySelectorAll('.sz-tile')].find((t) => t.querySelector('b').textContent === 'A4').click();
+    else H.$('#sheet-board').click();
+    await H.sleep(250);
+    const s = H.A().doc.strokes.find((q) => q.hier && !before.has(q));
+    s.hier = Object.assign({}, s.hier, { name: o.name || s.hier.name, fill: o.fill || s.hier.fill });
+    window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    H.$('#toast').classList.remove('on'); H.redraw(); await H.sleep(150);
+    return s;
+  };
+  const onIt = (s) => { const d = H.A().doc.strokes; d[d.length - 1].on = s.hier.id; };
+  const turn = (s, ang) => {
+    const list = H.A().doc.strokes.filter((q) => q === s || q.on === s.hier.id), b = WB.boundsOf(s);
+    const cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2, c = Math.cos(ang), n = Math.sin(ang);
+    const rot = (x, y) => [cx + (x - cx) * c - (y - cy) * n, cy + (x - cx) * n + (y - cy) * c];
+    for (const q of list) {
+      if (q.tool === 'text') { [q.x, q.y] = rot(q.x, q.y); q.rot = (q.rot || 0) + ang; }
+      else for (let i = 0; i < q.points.length; i += 2) [q.points[i], q.points[i + 1]] = rot(q.points[i], q.points[i + 1]);
+      for (const k of Object.keys(q)) if (k[0] === '_') delete q[k];
+    }
+  };
+'''
 
 # The study buddy in the screenshots: an AI key is taken as set (no request goes anywhere: each scene
 # gives Nova its answer itself), Nova comes out with its chat, and dragNova(x, y) drags it there by hand.

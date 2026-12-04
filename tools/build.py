@@ -167,12 +167,14 @@ CARD_ICONS = [
     '<path d="M24 4Q28 19 44 24Q28 29 24 44Q20 29 4 24Q20 19 24 4Z" fill="#ff7f7f" fill-opacity="0.35" stroke="#ff7f7f" stroke-width="3.5"/><circle class="ink" cx="19.5" cy="23.5" r="4" stroke-width="2.5"/><circle class="ink" cx="28.5" cy="23.5" r="4" stroke-width="2.5"/><path class="ink" d="M21 31q3 3 6 0" stroke-width="2.5"/>',
     # Tools where you want them: the screen's frame, the dock moving to an edge
     '<rect class="ink" x="5" y="7" width="38" height="34" rx="6" stroke-width="3.5"/><rect x="10" y="12" width="6" height="24" rx="3" fill="#1a6bff" fill-opacity="0.25" stroke="#1a6bff" stroke-width="3"/><path d="M36 30h-12M28 26l-4 4 4 4" stroke="#ff9500" stroke-width="3"/>',
+    # Boards inside boards: a filled note on the board, with a smaller board opening out of it
+    '<rect x="4" y="16" width="26" height="22" rx="5" fill="#ffcc00" fill-opacity="0.35" stroke="#ff9500" stroke-width="3.5"/><path class="ink" d="M9 25h12M9 31h8" stroke-width="3"/><rect x="26" y="6" width="18" height="15" rx="4" fill="#1a6bff" fill-opacity="0.2" stroke="#1a6bff" stroke-width="3"/><path d="M22 17l5-5M27 17v-5h-5" stroke="#1a6bff" stroke-width="3"/>',
 ]
 
 
 def cards(T, level='h3'):
     return '<div class="cards">' + ''.join(
-        f'<article class="card{" wide" if i == len(CARD_ICONS) else ""}"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{icon}</svg>'
+        f'<article class="card{" wide" if i == len(CARD_ICONS) and len(CARD_ICONS) % 3 == 2 else ""}"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{icon}</svg>'
         f'<{level} class="display">{T(f"f{i}t")}</{level}><p>{T(f"f{i}p")}</p></article>'
         for i, icon in enumerate(CARD_ICONS, 1)) + '</div>'
 

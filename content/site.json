@@ -284,6 +284,35 @@
    ]
   },
   {
+   "key": "tutHier",
+   "steps": [
+    [
+     "k1",
+     "hier-make"
+    ],
+    [
+     "k2",
+     "hier-dialog"
+    ],
+    [
+     "k3",
+     "hier-note"
+    ],
+    [
+     "k4",
+     "hier-enter"
+    ],
+    [
+     "k5",
+     "hier-nav"
+    ],
+    [
+     "k6",
+     "hier-export"
+    ]
+   ]
+  },
+  {
    "key": "tutFiles",
    "steps": [
     [
