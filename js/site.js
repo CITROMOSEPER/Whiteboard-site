@@ -93,7 +93,9 @@
     img.alt = s.t + ': ' + s.p;
     $('#tut-prev').disabled = step === 0;
     $('#tut-next').disabled = step === tut[cur].steps.length - 1;
-    for (const o of tut[cur].steps) if (o !== s) { const p = new Image(); p.src = img.src.replace(/[^/]*$/, `${o.shot}-${v}.webp`); }
+    // The next step's clip, ready before it's asked for (only that one: clips are bigger than pictures).
+    const next = tut[cur].steps[step + 1];
+    if (next) { const p = new Image(); p.src = img.src.replace(/[^/]*$/, `${next.shot}-${v}.webp`); }
   }
   function openTopic(key) {
     const i = tut.findIndex((t) => t.key === key);

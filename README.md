@@ -15,6 +15,18 @@ A plain static site: no trackers, nothing loaded from other servers. Every page 
 - `img/shots/`: the tutorial screenshots, in light and dark versions.
 - `fonts/`: Bricolage Grotesque, Inter and Caveat, self-hosted (SIL Open Font License, see `fonts/OFL.txt`).
 
+## Remaking the clips
+
+The home page's clip and the tutorials' steps are short recordings of the real app, made by a script: it opens the app in headless Chrome (or Edge), sets up each scene, then uses the app with a real mouse and keyboard while the browser's own screencast records it. A visible cursor shows each tap and drag. The result is animated WebP (it plays like a GIF, but is smaller and sharper), in light and dark versions.
+
+```
+pip install playwright pillow
+python tools/clips.py                                       # every clip, from the published app
+python tools/clips.py http://localhost:5173/ light hero shapes-snap   # a local copy, some clips, light only
+```
+
+The home page's clip is in `tools/clips.py` (`hero`), the tutorial clips in `tools/clip_scenes.py`; they write `img/hero-*.webp` and `img/shots/<step>-*.webp`. Each step's clip replaces the still that `tools/shots.py` (below) would make under the same name, so use one or the other for a step.
+
 ## Remaking the tutorial screenshots
 
 The screenshots are taken from the real app. A script opens it in headless Chrome, builds each scene with the app's own objects and windows, and draws the red circles and arrows. Run it again after the app changes:
