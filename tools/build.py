@@ -172,6 +172,12 @@ CARD_ICONS = [
     '<rect class="ink" x="5" y="7" width="38" height="34" rx="6" stroke-width="3.5"/><rect x="10" y="12" width="6" height="24" rx="3" fill="#1a6bff" fill-opacity="0.25" stroke="#1a6bff" stroke-width="3"/><path d="M36 30h-12M28 26l-4 4 4 4" stroke="#ff9500" stroke-width="3"/>',
     # Boards inside boards: a filled note on the board, with a smaller board opening out of it
     '<rect x="4" y="16" width="26" height="22" rx="5" fill="#ffcc00" fill-opacity="0.35" stroke="#ff9500" stroke-width="3.5"/><path class="ink" d="M9 25h12M9 31h8" stroke-width="3"/><rect x="26" y="6" width="18" height="15" rx="4" fill="#1a6bff" fill-opacity="0.2" stroke="#1a6bff" stroke-width="3"/><path d="M22 17l5-5M27 17v-5h-5" stroke="#1a6bff" stroke-width="3"/>',
+    # LaTeX export: a written page, and the same page typeset beside it
+    '<rect class="ink" x="4" y="8" width="17" height="24" rx="3" stroke-width="3"/><path class="ink" d="M8 15c2-2 4 2 6 0M8 21c2-2 5 2 8 0" stroke-width="2.5"/><path d="M22 26l4-4-4-4" stroke="#ff9500" stroke-width="3"/><rect x="27" y="16" width="17" height="24" rx="3" fill="#1a6bff" fill-opacity="0.12" stroke="#1a6bff" stroke-width="3"/><path d="M31 23h9M31 28h9M31 33h6" stroke="#1a6bff" stroke-width="2.5"/>',
+    # Pages you can rearrange: two pages, one being moved, and the up-down arrow of its handle
+    '<rect class="ink" x="6" y="4" width="20" height="17" rx="3" stroke-width="3"/><rect x="10" y="26" width="20" height="17" rx="3" fill="#1a6bff" fill-opacity="0.18" stroke="#1a6bff" stroke-width="3"/><path d="M38 12v24M34 16l4-4 4 4M34 32l4 4 4-4" stroke="#ff9500" stroke-width="3"/>',
+    # Copy and paste: two overlapping cards, the copy offset
+    '<rect class="ink" x="6" y="6" width="22" height="22" rx="4" stroke-width="3.5"/><rect x="18" y="18" width="24" height="24" rx="4" fill="#34c759" fill-opacity="0.2" stroke="#34c759" stroke-width="3.5"/><path d="M25 30h10M30 25v10" stroke="#34c759" stroke-width="3"/>',
 ]
 
 
