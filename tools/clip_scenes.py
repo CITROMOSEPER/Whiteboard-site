@@ -522,14 +522,66 @@ def _(c):
 
 @clip('pdf-pages', r'''
   const A = H.A();
-  A.doc.pages = [{ x: 0, y: 0, w: 559.37, h: 793.7 }];
-  const z = 0.5; A.view.zoom = z; A.view.x = 512 - 280 * z; A.view.y = 120; A.invalidate(); await H.sleep(300);
-  H.text(A.view.x + 40 * z, A.view.y + 40 * z, 'Notes', { size: 60 * z });
-  H.redraw();
+  A.doc.pages = [{ x: 0, y: 0, w: 559.37, h: 793.7 }, { x: 0, y: 833.7, w: 559.37, h: 793.7 }];
+  const z = 0.34; A.view.zoom = z; A.view.x = 512 - 280 * z; A.view.y = 78; A.invalidate(); await H.sleep(300);
+  const S = (x, y) => [A.view.x + x * z, A.view.y + y * z];
+  H.text(...S(50, 50), 'Notes', { size: 70 * z });
+  H.scribble(...S(60, 210), 300 * z, 22 * z); H.scribble(...S(60, 290), 380 * z, 22 * z); H.scribble(...S(60, 370), 250 * z, 22 * z);
+  H.text(...S(50, 884), 'Exercises', { size: 70 * z, color: '#007aff' });
+  H.scribble(...S(60, 1050), 340 * z, 22 * z, { color: '#007aff' }); H.scribble(...S(60, 1130), 280 * z, 22 * z, { color: '#007aff' });
+  H.redraw(); await H.sleep(400);
+  // The handle of the n-th page from the top (the island beside each page).
+  window.__handle = (n, part) => [...document.querySelectorAll('#page-tools .page-handle.on')].sort((a, b) => a._p.y - b._p.y)[n].querySelector(part);
+  window.__pageTop = (n) => { const p = A.doc.pages.slice().sort((a, b) => a.y - b.y)[n]; return [A.view.x + (p.x + p.w / 2) * A.view.zoom, A.view.y + p.y * A.view.zoom]; };
 ''')
 def _(c):
-    c.tap('#page-add-bottom', after=1400)
-    c.tap('#page-del-bottom', after=1200)
+    # Drag "Exercises" above "Notes" by its grip; the pages swap, everything on them goes along.
+    top = c.js('return __pageTop(0)')
+    c.drag(c.el("__handle(1, '.ph-grip')"), (top[0] + 160, top[1] + 30), ms=1400, after=1300)
+    # A new page below the first one, then away again with the bin.
+    c.tap(c.el("__handle(0, '.ph-below')"), after=1500)
+    c.tap(c.el("__handle(1, '.ph-del')"), after=1400)
+
+
+LATEX = r'''
+  const A = H.A();
+  window.showSaveFilePicker = undefined;               // (the PDF is downloaded, no save window)
+  A.doc.pages = [{ x: 0, y: 0, w: 559.37, h: 793.7 }];
+  const z = 0.62; A.view.zoom = z; A.view.x = 150; A.view.y = 66; A.invalidate(); await H.sleep(300);
+  const S = (x, y) => [A.view.x + x * z, A.view.y + y * z];
+  H.text(...S(215, 40), 'Optics', { size: 64 * z });
+  H.text(...S(40, 150), 'n = c / v', { size: 46 * z });
+  H.text(...S(40, 250), 'f(x) = sin(x)', { size: 44 * z, color: '#ff3b30' });
+  // A graph: the axes, and a hand-drawn wave that grows and shrinks a little.
+  const ax = (pts) => H.stroke(pts.map(([x, y]) => S(x, y)), { width: 4 * z });
+  ax([[50, 470], [500, 474]]); ax([[490, 462], [503, 474], [489, 484]]);
+  ax([[90, 640], [92, 330]]); ax([[80, 344], [92, 328], [103, 343]]);
+  const w = []; for (let i = 0; i <= 60; i++) { const t = i / 60; w.push([92 + t * 380, 472 - Math.sin(t * Math.PI * 4) * (70 + 18 * Math.sin(t * 5)) + Math.sin(i * 1.7) * 2]); }
+  H.stroke(w.map(([x, y]) => S(x, y)), { width: 4 * z, color: '#ff3b30' });
+  H.redraw();
+  // The AI's part, given here (no key needed): what each marked piece of writing says.
+  const SAID = { 'Optics': 'Optics', 'n = c / v': '$\\displaystyle n = \\frac{c}{v}$', 'f(x) = sin(x)': '$f(x) = \\sin(x)$' };
+  WB.ai.ready = () => true;
+  WB.ai.latexPage = async (png, signal, marks) => {
+    await H.sleep(1600);
+    return String(marks).split('\n').map((l) => {
+      const m = /^([RLD])(\d+):/.exec(l); if (!m) return '';
+      const t = /Typed: "(.*)"/.exec(l);
+      return `%%${m[1]} ${m[2]}\n` + (m[1] === 'D' ? 'y = sin(x)' : t && SAID[t[1]] ? SAID[t[1]] : 'DRAW');
+    }).join('\n');
+  };
+'''
+
+
+@clip('pdf-latex', LATEX)
+def _(c):
+    c.menu('export')
+    c.tap('#fmt-latex', after=600)
+    c.tap('#latex-block [data-value="pdf"]', after=500)
+    c.tap('#btn-export', after=300)
+    # Reading, compiling, then the LaTeX pages beside the sheet's.
+    c.js("for (let i = 0; i < 120 && document.querySelector('#btn-export').disabled; i++) await new Promise((r) => setTimeout(r, 250));")
+    c.wait(2600)
 
 
 # ---- Boards inside boards ---------------------------------------------------------------------------

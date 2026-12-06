@@ -124,8 +124,8 @@
   "i3P": "“Save as sticker” keeps a drawing to reuse. The sticker button in the dock places it on any board.",
   "i4T": "Ready-made charts",
   "i4P": "The built-in stickers include Bode plots, Nyquist plots and Smith charts, with the axes already labelled, next to coordinate systems, Venn diagrams and Karnaugh maps.",
-  "d4T": "Add or remove pages",
-  "d4P": "The + above or below the pages adds one of the same size. While an end page is empty, a bin next to it deletes it.",
+  "d4T": "Rearrange pages",
+  "d4P": "Beside each page there is a handle: drag its grip to move the page, with everything on it, or delete the page, or add a new one above or below it.",
   "g2T": "Save to a file",
   "g2P": "“Save as…” writes a .whtbd file wherever you like, and “Open from…” opens it again. Ctrl + S saves to the same place.",
   "g3T": "Back up and restore",
@@ -199,7 +199,9 @@
   "f14t": "Pages you can rearrange",
   "f14p": "Drag a page by its handle to move it, with everything on it. Delete a page or add one above or below, and lock sideways scrolling for a calm, PDF-like feel.",
   "f15t": "Copy and paste",
-  "f15p": "Copy a selection as a picture for any other app, and paste it back into Whiteboard as editable ink. Double-tap an empty spot to paste right there."
+  "f15p": "Copy a selection as a picture for any other app, and paste it back into Whiteboard as editable ink. Double-tap an empty spot to paste right there.",
+  "d5T": "Export it as LaTeX",
+  "d5P": "Export… → LaTeX turns the sheet into a LaTeX document. The AI reads your writing; the app keeps everything where you put it and redraws graphs like a textbook. The compiled pages show beside yours."
  },
  "hu": {
   "pageTitle": "Whiteboard: ingyenes rajztábla a böngésződben",
@@ -326,8 +328,8 @@
   "i3P": "A „Mentés matricaként” megőriz egy rajzot újrahasznosításra. A dokk matrica gombja bármelyik táblára felteszi.",
   "i4T": "Kész diagramok",
   "i4P": "A beépített matricák között Bode-, Nyquist- és Smith-diagramok is vannak, előre feliratozott tengelyekkel, a koordináta-rendszerek, Venn-diagramok és Karnaugh-táblák mellett.",
-  "d4T": "Oldalak hozzáadása és törlése",
-  "d4P": "Az oldalak fölötti vagy alatti + egy ugyanakkora oldalt ad hozzá. Amíg egy szélső oldal üres, mellette egy kuka törli.",
+  "d4T": "Oldalak átrendezése",
+  "d4P": "Minden oldal mellett ott a fogantyúja: a fogójával húzd át az oldalt máshová mindennel, ami rajta van, vagy töröld az oldalt, vagy szúrj be újat fölé vagy alá.",
   "g2T": "Mentés fájlba",
   "g2P": "A „Mentés másként…” egy .whtbd fájlt ír oda, ahová szeretnéd, a „Megnyitás innen…” újra megnyitja. A Ctrl + S ugyanoda ment.",
   "g3T": "Biztonsági mentés és visszaállítás",
@@ -401,7 +403,9 @@
   "f14t": "Átrendezhető oldalak",
   "f14p": "Fogd meg az oldal fogantyúját, és húzd máshová, mindennel, ami rajta van. Törölj oldalt, vagy szúrj be egyet fölé vagy alá, és zárold az oldalirányú görgetést a nyugodt, PDF-szerű élményért.",
   "f15t": "Másolás és beillesztés",
-  "f15p": "Másold ki a kijelölést képként bármelyik másik alkalmazásba, és illeszd vissza a Whiteboardba szerkeszthető tintaként. Koppints duplán egy üres helyre, és oda illeszti be."
+  "f15p": "Másold ki a kijelölést képként bármelyik másik alkalmazásba, és illeszd vissza a Whiteboardba szerkeszthető tintaként. Koppints duplán egy üres helyre, és oda illeszti be.",
+  "d5T": "Exportálás LaTeX-be",
+  "d5P": "Az Exportálás… → LaTeX a lapból LaTeX-dokumentumot készít. Az AI elolvassa az írásodat, az app mindent ott hagy, ahová tetted, a grafikonokat pedig tankönyvszerűen rajzolja újra. A lefordított oldalak a tieid mellett jelennek meg."
  },
  "de": {
   "pageTitle": "Whiteboard: eine kostenlose Tafel im Browser",
@@ -528,8 +532,8 @@
   "i3P": "„Als Sticker speichern“ bewahrt eine Zeichnung zum Wiederverwenden auf. Die Sticker-Taste im Dock setzt sie auf jede Tafel.",
   "i4T": "Fertige Diagramme",
   "i4P": "Die eingebauten Sticker enthalten Bode-Diagramme, Nyquist-Diagramme und Smith-Diagramme mit bereits beschrifteten Achsen, neben Koordinatensystemen, Venn-Diagrammen und KV-Diagrammen.",
-  "d4T": "Seiten hinzufügen oder entfernen",
-  "d4P": "Das + über oder unter den Seiten fügt eine gleich große hinzu. Solange eine äußere Seite leer ist, löscht ein Papierkorb daneben sie.",
+  "d4T": "Seiten neu anordnen",
+  "d4P": "Neben jeder Seite ist ein Griff: Zieh daran, um die Seite mit allem darauf zu verschieben, oder lösche die Seite, oder füge darüber oder darunter eine neue ein.",
   "g2T": "In eine Datei speichern",
   "g2P": "„Speichern unter…“ schreibt eine .whtbd-Datei, wohin du willst, und „Öffnen von…“ öffnet sie wieder. Strg + S speichert an denselben Ort.",
   "g3T": "Sichern und wiederherstellen",
@@ -603,7 +607,9 @@
   "f14t": "Seiten neu anordnen",
   "f14p": "Zieh eine Seite an ihrem Griff an eine andere Stelle, mit allem, was darauf ist. Lösche eine Seite oder füge eine darüber oder darunter ein, und sperre das seitliche Scrollen für ein ruhiges, PDF-artiges Gefühl.",
   "f15t": "Kopieren und Einfügen",
-  "f15p": "Kopiere eine Auswahl als Bild für jede andere App und füge sie in Whiteboard wieder als bearbeitbare Tinte ein. Tippe doppelt auf eine leere Stelle, um genau dort einzufügen."
+  "f15p": "Kopiere eine Auswahl als Bild für jede andere App und füge sie in Whiteboard wieder als bearbeitbare Tinte ein. Tippe doppelt auf eine leere Stelle, um genau dort einzufügen.",
+  "d5T": "Als LaTeX exportieren",
+  "d5P": "Exportieren… → LaTeX macht aus dem Blatt ein LaTeX-Dokument. Die KI liest deine Schrift, die App lässt alles dort, wo du es hingesetzt hast, und zeichnet Graphen wie im Lehrbuch neu. Die fertigen Seiten erscheinen neben deinen."
  },
  "fr": {
   "pageTitle": "Whiteboard : un tableau blanc gratuit dans votre navigateur",
@@ -730,8 +736,8 @@
   "i3P": "« Enregistrer comme autocollant » garde un dessin pour le réutiliser. Le bouton autocollant du dock le place sur n’importe quel tableau.",
   "i4T": "Des diagrammes tout prêts",
   "i4P": "Les autocollants intégrés comprennent des diagrammes de Bode, de Nyquist et des abaques de Smith, aux axes déjà légendés, à côté des repères, des diagrammes de Venn et des tableaux de Karnaugh.",
-  "d4T": "Ajouter ou retirer des pages",
-  "d4P": "Le + au-dessus ou en dessous des pages en ajoute une de même taille. Tant qu’une page d’extrémité est vide, une corbeille à côté la supprime.",
+  "d4T": "Réorganiser les pages",
+  "d4P": "À côté de chaque page se trouve une poignée : faites-la glisser pour déplacer la page avec tout ce qu’elle contient, supprimez la page, ou ajoutez-en une au-dessus ou en dessous.",
   "g2T": "Enregistrer dans un fichier",
   "g2P": "« Enregistrer sous… » écrit un fichier .whtbd où vous voulez, et « Ouvrir depuis… » le rouvre. Ctrl + S enregistre au même endroit.",
   "g3T": "Sauvegarder et restaurer",
@@ -805,7 +811,9 @@
   "f14t": "Des pages à réorganiser",
   "f14p": "Faites glisser une page par sa poignée pour la déplacer, avec tout ce qu’elle contient. Supprimez une page ou ajoutez-en une au-dessus ou en dessous, et verrouillez le défilement horizontal pour une lecture calme, comme un PDF.",
   "f15t": "Copier et coller",
-  "f15p": "Copiez une sélection en image pour n’importe quelle autre app, et recollez-la dans Whiteboard en encre modifiable. Touchez deux fois un endroit vide pour coller juste là."
+  "f15p": "Copiez une sélection en image pour n’importe quelle autre app, et recollez-la dans Whiteboard en encre modifiable. Touchez deux fois un endroit vide pour coller juste là.",
+  "d5T": "Exporter en LaTeX",
+  "d5P": "Exporter… → LaTeX transforme la feuille en document LaTeX. L’IA lit votre écriture ; l’app garde tout là où vous l’avez mis et redessine les graphiques comme dans un manuel. Les pages compilées s’affichent à côté des vôtres."
  },
  "it": {
   "pageTitle": "Whiteboard: una lavagna gratuita nel browser",
@@ -932,8 +940,8 @@
   "i3P": "“Salva come adesivo” conserva un disegno da riusare. Il pulsante adesivi nel dock lo mette su qualsiasi lavagna.",
   "i4T": "Diagrammi pronti",
   "i4P": "Gli adesivi integrati comprendono diagrammi di Bode, di Nyquist e carte di Smith, con gli assi già etichettati, accanto a sistemi di coordinate, diagrammi di Venn e mappe di Karnaugh.",
-  "d4T": "Aggiungi o togli pagine",
-  "d4P": "Il + sopra o sotto le pagine ne aggiunge una della stessa misura. Finché una pagina alle estremità è vuota, un cestino accanto la elimina.",
+  "d4T": "Riordinare le pagine",
+  "d4P": "Accanto a ogni pagina c’è una maniglia: trascinala per spostare la pagina con tutto ciò che contiene, oppure elimina la pagina o aggiungine una nuova sopra o sotto.",
   "g2T": "Salva in un file",
   "g2P": "“Salva con nome…” scrive un file .whtbd dove vuoi, e “Apri da…” lo riapre. Ctrl + S salva nello stesso posto.",
   "g3T": "Backup e ripristino",
@@ -1007,7 +1015,9 @@
   "f14t": "Pagine da riordinare",
   "f14p": "Trascina una pagina dalla sua maniglia per spostarla, con tutto ciò che contiene. Elimina una pagina o aggiungine una sopra o sotto, e blocca lo scorrimento laterale per una lettura calma, come un PDF.",
   "f15t": "Copia e incolla",
-  "f15p": "Copia una selezione come immagine per qualsiasi altra app e incollala di nuovo in Whiteboard come inchiostro modificabile. Tocca due volte un punto vuoto per incollare proprio lì."
+  "f15p": "Copia una selezione come immagine per qualsiasi altra app e incollala di nuovo in Whiteboard come inchiostro modificabile. Tocca due volte un punto vuoto per incollare proprio lì.",
+  "d5T": "Esportare in LaTeX",
+  "d5P": "Esporta… → LaTeX trasforma il foglio in un documento LaTeX. L’IA legge la tua scrittura; l’app lascia tutto dove l’hai messo e ridisegna i grafici come in un libro di testo. Le pagine compilate compaiono accanto alle tue."
  },
  "es": {
   "pageTitle": "Whiteboard: una pizarra gratis en tu navegador",
@@ -1134,8 +1144,8 @@
   "i3P": "«Guardar como pegatina» guarda un dibujo para reutilizarlo. El botón de pegatinas del dock lo pone en cualquier pizarra.",
   "i4T": "Diagramas listos",
   "i4P": "Las pegatinas integradas incluyen diagramas de Bode, de Nyquist y cartas de Smith, con los ejes ya rotulados, junto a sistemas de coordenadas, diagramas de Venn y mapas de Karnaugh.",
-  "d4T": "Añade o quita páginas",
-  "d4P": "El + encima o debajo de las páginas añade una del mismo tamaño. Mientras una página del extremo esté vacía, una papelera a su lado la borra.",
+  "d4T": "Reordenar páginas",
+  "d4P": "Junto a cada página hay un asa: arrástrala para mover la página con todo lo que tiene, o borra la página, o añade una nueva encima o debajo.",
   "g2T": "Guarda en un archivo",
   "g2P": "«Guardar como…» escribe un archivo .whtbd donde quieras, y «Abrir desde…» lo vuelve a abrir. Ctrl + S guarda en el mismo sitio.",
   "g3T": "Copia y restauración",
@@ -1209,7 +1219,9 @@
   "f14t": "Páginas que puedes reordenar",
   "f14p": "Arrastra una página por su asa para moverla, con todo lo que tiene. Borra una página o añade otra encima o debajo, y bloquea el desplazamiento lateral para una sensación tranquila, como un PDF.",
   "f15t": "Copiar y pegar",
-  "f15p": "Copia una selección como imagen para cualquier otra app y pégala de nuevo en Whiteboard como tinta editable. Toca dos veces un lugar vacío para pegar justo ahí."
+  "f15p": "Copia una selección como imagen para cualquier otra app y pégala de nuevo en Whiteboard como tinta editable. Toca dos veces un lugar vacío para pegar justo ahí.",
+  "d5T": "Exportar a LaTeX",
+  "d5P": "Exportar… → LaTeX convierte la hoja en un documento LaTeX. La IA lee tu escritura; la app deja todo donde lo pusiste y vuelve a dibujar las gráficas como en un libro de texto. Las páginas compiladas aparecen junto a las tuyas."
  },
  "pt": {
   "pageTitle": "Whiteboard: um quadro branco gratuito no seu navegador",
@@ -1336,8 +1348,8 @@
   "i3P": "“Salvar como adesivo” guarda um desenho para reutilizar. O botão de adesivos na barra coloca-o em qualquer quadro.",
   "i4T": "Diagramas prontos",
   "i4P": "Os adesivos incluídos trazem diagramas de Bode, de Nyquist e cartas de Smith, com os eixos já legendados, ao lado de sistemas de coordenadas, diagramas de Venn e mapas de Karnaugh.",
-  "d4T": "Junte ou retire páginas",
-  "d4P": "O + acima ou abaixo das páginas junta uma do mesmo tamanho. Enquanto uma página da ponta estiver vazia, um caixote ao lado apaga-a.",
+  "d4T": "Reorganizar páginas",
+  "d4P": "Ao lado de cada página há uma alça: arraste-a para mover a página com tudo o que ela tem, ou apague a página, ou adicione uma nova acima ou abaixo.",
   "g2T": "Guarde num ficheiro",
   "g2P": "“Salvar como…” escreve um ficheiro .whtbd onde quiser, e “Abrir de…” volta a abri-lo. Ctrl + S guarda no mesmo sítio.",
   "g3T": "Cópia e restauro",
@@ -1411,7 +1423,9 @@
   "f14t": "Páginas que você reorganiza",
   "f14p": "Arraste uma página pela alça para movê-la, com tudo o que ela tem. Apague uma página ou adicione outra acima ou abaixo, e trave a rolagem lateral para uma leitura tranquila, como num PDF.",
   "f15t": "Copiar e colar",
-  "f15p": "Copie uma seleção como imagem para qualquer outro app e cole-a de volta no Whiteboard como tinta editável. Toque duas vezes num ponto vazio para colar ali mesmo."
+  "f15p": "Copie uma seleção como imagem para qualquer outro app e cole-a de volta no Whiteboard como tinta editável. Toque duas vezes num ponto vazio para colar ali mesmo.",
+  "d5T": "Exportar para LaTeX",
+  "d5P": "Exportar… → LaTeX transforma a folha num documento LaTeX. A IA lê sua escrita; o app deixa tudo onde você colocou e redesenha os gráficos como num livro didático. As páginas compiladas aparecem ao lado das suas."
  },
  "ru": {
   "pageTitle": "Whiteboard: бесплатная доска в браузере",
@@ -1538,8 +1552,8 @@
   "i3P": "«Сохранить как стикер» оставляет рисунок для повторного использования. Кнопка стикеров на панели ставит его на любую доску.",
   "i4T": "Готовые диаграммы",
   "i4P": "Среди встроенных стикеров есть диаграммы Боде, годографы Найквиста и диаграммы Смита с уже подписанными осями, а также системы координат, диаграммы Венна и карты Карно.",
-  "d4T": "Добавляйте и убирайте страницы",
-  "d4P": "Кнопка + над страницами или под ними добавляет такую же. Пока крайняя страница пуста, корзина рядом удаляет её.",
+  "d4T": "Переставить страницы",
+  "d4P": "Рядом с каждой страницей есть ручка: потяните её, чтобы переместить страницу со всем содержимым, или удалите страницу, или добавьте новую выше или ниже.",
   "g2T": "Сохраните в файл",
   "g2P": "«Сохранить как…» записывает файл .whtbd куда угодно, а «Открыть из…» открывает его снова. Ctrl + S сохраняет туда же.",
   "g3T": "Резервная копия и восстановление",
@@ -1613,7 +1627,9 @@
   "f14t": "Страницы можно переставлять",
   "f14p": "Перетащите страницу за ручку, и она переедет со всем содержимым. Удалите страницу или добавьте новую выше или ниже, а для спокойного чтения, как в PDF, заблокируйте прокрутку вбок.",
   "f15t": "Копирование и вставка",
-  "f15p": "Скопируйте выделение как картинку для любого другого приложения и вставьте его обратно в Whiteboard как редактируемые чернила. Дважды коснитесь пустого места, чтобы вставить прямо туда."
+  "f15p": "Скопируйте выделение как картинку для любого другого приложения и вставьте его обратно в Whiteboard как редактируемые чернила. Дважды коснитесь пустого места, чтобы вставить прямо туда.",
+  "d5T": "Экспорт в LaTeX",
+  "d5P": "Экспорт… → LaTeX превращает лист в документ LaTeX. ИИ читает ваш почерк, приложение оставляет всё там, где вы это разместили, и перерисовывает графики как в учебнике. Собранные страницы появляются рядом с вашими."
  },
  "uk": {
   "pageTitle": "Whiteboard: безкоштовна дошка в браузері",
@@ -1740,8 +1756,8 @@
   "i3P": "«Зберегти як стікер» лишає малюнок для повторного використання. Кнопка стікерів на панелі ставить його на будь-яку дошку.",
   "i4T": "Готові діаграми",
   "i4P": "Серед вбудованих наліпок є діаграми Боде, годографи Найквіста й діаграми Сміта з уже підписаними осями, а також системи координат, діаграми Венна й карти Карно.",
-  "d4T": "Додавайте й прибирайте сторінки",
-  "d4P": "Кнопка + над сторінками чи під ними додає таку саму. Поки крайня сторінка порожня, кошик поруч видаляє її.",
+  "d4T": "Переставити сторінки",
+  "d4P": "Поруч із кожною сторінкою є ручка: потягніть її, щоб перемістити сторінку з усім вмістом, або видаліть сторінку, або додайте нову вище чи нижче.",
   "g2T": "Збережіть у файл",
   "g2P": "«Зберегти як…» записує файл .whtbd будь-куди, а «Відкрити з…» відкриває його знову. Ctrl + S зберігає туди ж.",
   "g3T": "Резервна копія й відновлення",
@@ -1815,7 +1831,9 @@
   "f14t": "Сторінки можна переставляти",
   "f14p": "Перетягніть сторінку за ручку, і вона переїде з усім вмістом. Видаліть сторінку або додайте нову вище чи нижче, а для спокійного читання, як у PDF, заблокуйте прокручування вбік.",
   "f15t": "Копіювання і вставлення",
-  "f15p": "Скопіюйте виділене як зображення для будь-якого іншого застосунку і вставте назад у Whiteboard як редаговане чорнило. Двічі торкніться порожнього місця, щоб вставити саме туди."
+  "f15p": "Скопіюйте виділене як зображення для будь-якого іншого застосунку і вставте назад у Whiteboard як редаговане чорнило. Двічі торкніться порожнього місця, щоб вставити саме туди.",
+  "d5T": "Експорт у LaTeX",
+  "d5P": "Експорт… → LaTeX перетворює аркуш на документ LaTeX. ШІ читає ваш почерк, застосунок залишає все там, де ви це розмістили, і перемальовує графіки як у підручнику. Зібрані сторінки з’являються поруч із вашими."
  },
  "tr": {
   "pageTitle": "Whiteboard: tarayıcınızda ücretsiz bir beyaz tahta",
@@ -1942,8 +1960,8 @@
   "i3P": "“Çıkartma olarak kaydet” bir çizimi yeniden kullanmak için saklar. Paletteki çıkartma düğmesi onu herhangi bir tahtaya koyar.",
   "i4T": "Hazır diyagramlar",
   "i4P": "Yerleşik çıkartmalar arasında eksenleri önceden etiketlenmiş Bode, Nyquist ve Smith diyagramları da var; koordinat sistemleri, Venn diyagramları ve Karnaugh haritalarının yanında.",
-  "d4T": "Sayfa ekleyin ya da kaldırın",
-  "d4P": "Sayfaların üstündeki ya da altındaki + aynı boyutta bir sayfa ekler. Uçtaki sayfa boşken yanındaki çöp kutusu onu siler.",
+  "d4T": "Sayfaları yeniden düzenle",
+  "d4P": "Her sayfanın yanında bir tutamaç var: sayfayı üzerindeki her şeyle taşımak için tutamacı sürükleyin, sayfayı silin ya da üstüne veya altına yeni bir sayfa ekleyin.",
   "g2T": "Dosyaya kaydedin",
   "g2P": "“Farklı kaydet…” istediğiniz yere bir .whtbd dosyası yazar, “Şuradan aç…” onu yeniden açar. Ctrl + S aynı yere kaydeder.",
   "g3T": "Yedekleme ve geri yükleme",
@@ -2017,7 +2035,9 @@
   "f14t": "Yeniden düzenlenebilen sayfalar",
   "f14p": "Bir sayfayı tutamacından sürükleyerek üzerindeki her şeyle birlikte taşıyın. Sayfa silin ya da üstüne veya altına yenisini ekleyin; sakin, PDF benzeri bir his için yatay kaydırmayı kilitleyin.",
   "f15t": "Kopyala ve yapıştır",
-  "f15p": "Seçimi başka herhangi bir uygulama için resim olarak kopyalayın, Whiteboard’a da düzenlenebilir mürekkep olarak geri yapıştırın. Boş bir yere iki kez dokunarak tam oraya yapıştırın."
+  "f15p": "Seçimi başka herhangi bir uygulama için resim olarak kopyalayın, Whiteboard’a da düzenlenebilir mürekkep olarak geri yapıştırın. Boş bir yere iki kez dokunarak tam oraya yapıştırın.",
+  "d5T": "LaTeX olarak dışa aktar",
+  "d5P": "Dışa aktar… → LaTeX sayfayı bir LaTeX belgesine dönüştürür. Yapay zekâ yazınızı okur; uygulama her şeyi koyduğunuz yerde tutar ve grafikleri ders kitabındaki gibi yeniden çizer. Derlenen sayfalar sizinkilerin yanında görünür."
  },
  "zh": {
   "pageTitle": "Whiteboard：浏览器中的免费白板",
@@ -2144,8 +2164,8 @@
   "i3P": "“存为贴纸”会保存一幅图以便重复使用。工具栏中的贴纸按钮可以把它放到任何白板上。",
   "i4T": "现成的图表",
   "i4P": "内置贴纸包括伯德图、奈奎斯特图和史密斯圆图，坐标轴均已标注好，此外还有坐标系、维恩图和卡诺图。",
-  "d4T": "添加或删除页面",
-  "d4P": "页面上方或下方的 + 会添加一页同样大小的页面。两端的页面为空时，旁边的垃圾桶可以删除它。",
+  "d4T": "重新排列页面",
+  "d4P": "每页旁边都有一个把手：拖动它即可连同页面上的内容一起移动页面，也可以删除页面，或在上方、下方添加新页面。",
   "g2T": "保存为文件",
   "g2P": "“另存为…”会把 .whtbd 文件保存到你选择的位置，“从…打开”可以再次打开它。Ctrl + S 会保存到同一位置。",
   "g3T": "备份和恢复",
@@ -2219,7 +2239,9 @@
   "f14t": "可重新排列的页面",
   "f14p": "拖动页面的把手即可移动它，连同上面的所有内容。删除页面，或在上方、下方插入新页面；锁定横向滚动，获得像 PDF 一样平稳的阅读感受。",
   "f15t": "复制和粘贴",
-  "f15p": "把选中的内容作为图片复制到任何其他应用，粘贴回 Whiteboard 时则是可编辑的笔迹。双击空白处即可粘贴到那里。"
+  "f15p": "把选中的内容作为图片复制到任何其他应用，粘贴回 Whiteboard 时则是可编辑的笔迹。双击空白处即可粘贴到那里。",
+  "d5T": "导出为 LaTeX",
+  "d5P": "导出… → LaTeX 会把纸页变成 LaTeX 文档。AI 读取你的手写内容，应用把所有内容保留在你放置的位置，并像教科书一样重新绘制图像。编译好的页面显示在你的页面旁边。"
  },
  "ja": {
   "pageTitle": "Whiteboard：ブラウザで使える無料のホワイトボード",
@@ -2346,8 +2368,8 @@
   "i3P": "「ステッカーとして保存」で絵を再利用できるように残せます。ドックのステッカーボタンで、どのボードにも置けます。",
   "i4T": "すぐ使える図表",
   "i4P": "組み込みステッカーには、軸のラベル付きのボード線図、ナイキスト線図、スミスチャートもあります。座標系、ベン図、カルノー図と一緒にどうぞ。",
-  "d4T": "ページを追加・削除する",
-  "d4P": "ページの上や下の + で同じサイズのページを追加します。端のページが空のあいだは、隣のごみ箱で削除できます。",
+  "d4T": "ページを並べ替える",
+  "d4P": "各ページの横にハンドルがあります。つまみをドラッグすると内容ごとページを移動でき、ページの削除や上下への新しいページの追加もできます。",
   "g2T": "ファイルに保存する",
   "g2P": "「名前を付けて保存…」で .whtbd ファイルを好きな場所に保存し、「場所を選んで開く…」で開き直せます。Ctrl + S で同じ場所に保存します。",
   "g3T": "バックアップと復元",
@@ -2421,7 +2443,9 @@
   "f14t": "並べ替えられるページ",
   "f14p": "ページのハンドルをドラッグすると、内容ごとページを移動できます。ページの削除や上下への追加もでき、横スクロールをロックすれば PDF のように落ち着いて読めます。",
   "f15t": "コピーと貼り付け",
-  "f15p": "選択したものを画像としてコピーして他のアプリへ。Whiteboard に貼り付け直せば、編集できるインクに戻ります。空いている場所をダブルタップすると、そこに貼り付けます。"
+  "f15p": "選択したものを画像としてコピーして他のアプリへ。Whiteboard に貼り付け直せば、編集できるインクに戻ります。空いている場所をダブルタップすると、そこに貼り付けます。",
+  "d5T": "LaTeX に書き出す",
+  "d5P": "書き出し… → LaTeX で用紙が LaTeX 文書になります。AI が手書きを読み、アプリはすべてを置いた場所のまま保ち、グラフを教科書のように描き直します。コンパイルしたページはあなたのページの横に表示されます。"
  },
  "ar": {
   "pageTitle": "Whiteboard: سبورة مجانية في متصفحك",
@@ -2548,8 +2572,8 @@
   "i3P": "«حفظ كملصق» يحتفظ برسم لإعادة استخدامه. وزر الملصقات في الشريط يضعه على أي لوحة.",
   "i4T": "مخططات جاهزة",
   "i4P": "تتضمن الملصقات المدمجة مخططات بود ونايكويست وسميث، بمحاور معنونة مسبقًا، إلى جانب أنظمة الإحداثيات ومخططات فن وخرائط كارنو.",
-  "d4T": "أضف صفحات أو احذفها",
-  "d4P": "زر + فوق الصفحات أو تحتها يضيف صفحة بالحجم نفسه. وما دامت صفحة طرفية فارغة، تحذفها سلة بجانبها.",
+  "d4T": "إعادة ترتيب الصفحات",
+  "d4P": "بجانب كل صفحة مقبض: اسحبه لنقل الصفحة بكل ما عليها، أو احذف الصفحة، أو أضف صفحة جديدة فوقها أو تحتها.",
   "g2T": "احفظ في ملف",
   "g2P": "«حفظ باسم…» يكتب ملف ‎.whtbd حيث تشاء، و«فتح من…» يفتحه مجددًا. ويحفظ Ctrl + S في المكان نفسه.",
   "g3T": "النسخ الاحتياطي والاستعادة",
@@ -2623,7 +2647,9 @@
   "f14t": "صفحات يمكنك إعادة ترتيبها",
   "f14p": "اسحب الصفحة من مقبضها لنقلها بكل ما عليها. احذف صفحة أو أضف واحدة فوقها أو تحتها، واقفل التمرير الأفقي لتجربة هادئة تشبه ملفات PDF.",
   "f15t": "النسخ واللصق",
-  "f15p": "انسخ التحديد كصورة لأي تطبيق آخر، والصقه مرة أخرى في Whiteboard كحبر قابل للتعديل. انقر مرتين على مكان فارغ للصق هناك مباشرة."
+  "f15p": "انسخ التحديد كصورة لأي تطبيق آخر، والصقه مرة أخرى في Whiteboard كحبر قابل للتعديل. انقر مرتين على مكان فارغ للصق هناك مباشرة.",
+  "d5T": "التصدير إلى LaTeX",
+  "d5P": "تصدير… ← LaTeX يحوّل الورقة إلى مستند LaTeX. يقرأ الذكاء الاصطناعي كتابتك، ويُبقي التطبيق كل شيء حيث وضعته ويعيد رسم الرسوم البيانية كما في الكتب المدرسية. وتظهر الصفحات المترجمة بجانب صفحاتك."
  },
  "hi": {
   "pageTitle": "Whiteboard: आपके ब्राउज़र में मुफ़्त व्हाइटबोर्ड",
@@ -2750,8 +2776,8 @@
   "i3P": "“स्टिकर के रूप में सहेजें” किसी ड्रॉइंग को दोबारा इस्तेमाल के लिए रखता है। डॉक का स्टिकर बटन उसे किसी भी बोर्ड पर रखता है।",
   "i4T": "तैयार चार्ट",
   "i4P": "बिल्ट-इन स्टिकरों में पहले से लेबल किए अक्षों वाले बोड, नाइक्विस्ट और स्मिथ चार्ट भी हैं, निर्देशांक प्रणालियों, वेन आरेखों और कारनॉ मैप के साथ।",
-  "d4T": "पन्ने जोड़ें या हटाएँ",
-  "d4P": "पन्नों के ऊपर या नीचे का + उसी आकार का एक पन्ना जोड़ता है। जब तक किनारे का पन्ना ख़ाली है, बगल का कूड़ेदान उसे हटाता है।",
+  "d4T": "पेज फिर से जमाएँ",
+  "d4P": "हर पेज के बगल में एक हैंडल है: उसे खींचकर पेज को उस पर मौजूद हर चीज़ के साथ ले जाएँ, या पेज हटाएँ, या उसके ऊपर या नीचे नया पेज जोड़ें।",
   "g2T": "फ़ाइल में सहेजें",
   "g2P": "“इस रूप में सहेजें…” आपकी चुनी जगह पर .whtbd फ़ाइल लिखता है, और “यहाँ से खोलें…” उसे फिर खोलता है। Ctrl + S उसी जगह सहेजता है।",
   "g3T": "बैकअप और पुनर्स्थापना",
@@ -2825,6 +2851,8 @@
   "f14t": "पेज जिन्हें आप फिर से जमा सकें",
   "f14p": "पेज को उसके हैंडल से खींचकर उस पर मौजूद हर चीज़ के साथ कहीं और ले जाएँ। पेज हटाएँ या उसके ऊपर या नीचे नया जोड़ें, और शांत, PDF जैसे अनुभव के लिए बग़ल की स्क्रॉलिंग लॉक करें।",
   "f15t": "कॉपी और पेस्ट",
-  "f15p": "चयन को किसी भी दूसरे ऐप के लिए चित्र के रूप में कॉपी करें, और Whiteboard में वापस पेस्ट करने पर वह संपादन योग्य स्याही बन जाता है। किसी खाली जगह पर डबल-टैप करके वहीं पेस्ट करें।"
+  "f15p": "चयन को किसी भी दूसरे ऐप के लिए चित्र के रूप में कॉपी करें, और Whiteboard में वापस पेस्ट करने पर वह संपादन योग्य स्याही बन जाता है। किसी खाली जगह पर डबल-टैप करके वहीं पेस्ट करें।",
+  "d5T": "LaTeX में एक्सपोर्ट करें",
+  "d5P": "एक्सपोर्ट… → LaTeX शीट को LaTeX दस्तावेज़ बना देता है। AI आपकी लिखावट पढ़ता है; ऐप हर चीज़ वहीं रखता है जहाँ आपने रखी थी और ग्राफ़ को पाठ्यपुस्तक की तरह दोबारा बनाता है। कंपाइल किए गए पेज आपके पेजों के बगल में दिखते हैं।"
  }
 }
