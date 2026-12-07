@@ -21,6 +21,8 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = 'https://citromoseper.github.io/Whiteboard-site/'
 APP = 'https://citromoseper.github.io/Whiteboard/'
 REPO = 'https://github.com/CITROMOSEPER/Whiteboard'
+# The app's channels, in the footer and the structured data (brand names, the same in every language).
+SOCIALS = [('YouTube', 'https://www.youtube.com/@Whiteboard.citromoseper'), ('Instagram', 'https://www.instagram.com/whiteboard.citromoseper/'), ('TikTok', 'https://www.tiktok.com/@whiteboard.citromoseper')]
 KOFI = 'https://ko-fi.com/citromoseper'
 
 TEXT = json.loads((ROOT / 'content' / 'strings.json').read_text(encoding='utf-8'))
@@ -136,7 +138,7 @@ def page_html(lang, page, body, title, desc, jsonld):
       <a href="{here}tutorials/">{T('navTutorials')}</a>
       <a href="{here}support/">{T('navSupport')}</a>
       <a href="{KOFI}">Ko-fi</a>
-      <a href="{REPO}">{T('footSource')}</a>
+{''.join(f'      <a href="{u}">{n}</a>' + chr(10) for n, u in SOCIALS)}      <a href="{REPO}">{T('footSource')}</a>
       <a href="{REPO}/blob/main/LICENSE">{T('footLicense')}</a>
       <a href="{REPO}/blob/main/THIRD-PARTY-NOTICES.md">{T('footNotices')}</a>
       <a href="{here}privacy/"{cur('privacy/')}>{T('navPrivacy')}</a>
@@ -385,7 +387,7 @@ def main():
                      'description': desc, 'image': BASE + 'img/og.png', 'inLanguage': [l for l, _, _ in LANGS],
                      'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'EUR'},
                      'author': {'@type': 'Person', 'name': 'Nemes Dániel', 'url': 'https://github.com/CITROMOSEPER'},
-                     'sameAs': [REPO], 'softwareHelp': url(lang, 'tutorials/')},
+                     'sameAs': [REPO] + [u for _, u in SOCIALS], 'softwareHelp': url(lang, 'tutorials/')},
                 ]}
             else:
                 name = raw(NAV_KEY[page])
